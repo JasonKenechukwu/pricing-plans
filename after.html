@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plans</title>
+  <link rel="stylesheet" href="css/pricing.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">Choose Your Plan</h1>
+    <div id="pricing-root"></div>
+  </div>
+
+  <script type="module">
+    import { renderPricingGrid } from "./js/pricing-card.js";
+
+    const plans = [
+      {
+        title: "Basic Plan",
+        price: 9.99,
+        features: ["1 GB Storage", "Basic Support", "All Core Features"],
+        ctaText: "Start Trial",
+      },
+      {
+        title: "Pro",
+        price: 19.99,
+        features: [
+          "10 GB Storage",
+          "Priority Support",
+          "Advanced Features",
+          "Monthly Reports",
+        ],
+        ctaText: "Choose Pro",
+        featured: true,
+      },
+      {
+        title: "Enterprise",
+        price: 49.99,
+        features: [
+          "Unlimited Storage",
+          "24/7 Premium Support",
+          "Custom Solutions",
+          "Dedicated Manager",
+        ],
+        ctaText: "Contact Sales",
+      },
+    ];
+
+    renderPricingGrid("#pricing-root", plans, {
+      onSelect(plan) {
+        alert(`You selected: ${plan}`);
+      },
+    });
+  </script>
+</body>
+</html>
